@@ -1,0 +1,257 @@
+﻿{
+    "actualizadoEn":  "2026-09-01T20:13:56.4204141-05:00",
+    "archivos":  {
+                     "data/config.json.example":  {
+                                                      "lastWriteUtc":  "2026-08-02T15:08:41.1488681Z",
+                                                      "length":  279
+                                                  },
+                     "aplicar-actualizacion.bat":  {
+                                                       "lastWriteUtc":  "2026-08-02T16:21:09.5468227Z",
+                                                       "length":  3000
+                                                   },
+                     "src/mail/mailtrap.js":  {
+                                                  "lastWriteUtc":  "2026-08-29T00:41:23.5292212Z",
+                                                  "length":  3507
+                                              },
+                     "src/mail/zip.js":  {
+                                             "lastWriteUtc":  "2026-08-02T04:13:09.7671414Z",
+                                             "length":  806
+                                         },
+                     "scripts/deploy-sp-pcem.js":  {
+                                                       "lastWriteUtc":  "2026-08-02T04:43:32.0975948Z",
+                                                       "length":  792
+                                                   },
+                     "scripts/descargar-nssm.ps1":  {
+                                                        "lastWriteUtc":  "2026-08-02T15:20:29.6509642Z",
+                                                        "length":  3753
+                                                    },
+                     ".env.example":  {
+                                          "lastWriteUtc":  "2026-08-02T03:15:16.1257582Z",
+                                          "length":  224
+                                      },
+                     "scripts/clave.js":  {
+                                              "lastWriteUtc":  "2026-08-02T03:16:15.8031817Z",
+                                              "length":  218
+                                          },
+                     "src/config/store.js":  {
+                                                 "lastWriteUtc":  "2026-08-29T00:37:30.0411162Z",
+                                                 "length":  11821
+                                             },
+                     "src/worker/informeResponsable.js":  {
+                                                              "lastWriteUtc":  "2026-09-01T14:05:35.2191775Z",
+                                                              "length":  11517
+                                                          },
+                     "scripts/verificar-instalacion.js":  {
+                                                              "lastWriteUtc":  "2026-08-02T16:11:12.8906232Z",
+                                                              "length":  4509
+                                                          },
+                     "src/mail/errores.js":  {
+                                                 "lastWriteUtc":  "2026-08-29T00:41:16.6786546Z",
+                                                 "length":  9189
+                                             },
+                     "scripts/reencolar-nota.js":  {
+                                                       "lastWriteUtc":  "2026-08-02T04:51:29.0423045Z",
+                                                       "length":  1392
+                                                   },
+                     "src/pdf/fmtFnot01.js":  {
+                                                  "lastWriteUtc":  "2026-08-02T04:35:43.5099015Z",
+                                                  "length":  7215
+                                              },
+                     "templates/correo.html":  {
+                                                   "lastWriteUtc":  "2026-08-02T15:00:35.5799264Z",
+                                                   "length":  4703
+                                               },
+                     "src/pdf/toCurrency.js":  {
+                                                   "lastWriteUtc":  "2026-08-02T04:32:50.5807168Z",
+                                                   "length":  822
+                                               },
+                     "desinstalar-servicio.bat":  {
+                                                      "lastWriteUtc":  "2026-08-02T15:08:50.4459115Z",
+                                                      "length":  904
+                                                  },
+                     "instalar-servicio.bat":  {
+                                                   "lastWriteUtc":  "2026-08-02T15:20:31.0820103Z",
+                                                   "length":  3925
+                                               },
+                     "SQL/USVGS_FTR_MAIL.sql":  {
+                                                    "lastWriteUtc":  "2026-08-02T04:57:21.3973169Z",
+                                                    "length":  2148
+                                                },
+                     "src/lib/actividad.js":  {
+                                                  "lastWriteUtc":  "2026-09-01T14:05:19.9218944Z",
+                                                  "length":  4558
+                                              },
+                     "exportar-actualizacion.bat":  {
+                                                        "lastWriteUtc":  "2026-08-02T16:21:12.9816054Z",
+                                                        "length":  1245
+                                                    },
+                     "src/db/cola.js":  {
+                                            "lastWriteUtc":  "2026-09-01T14:05:26.2547077Z",
+                                            "length":  6775
+                                        },
+                     "scripts/probar-smtp.js":  {
+                                                    "lastWriteUtc":  "2026-08-27T15:53:31.7982087Z",
+                                                    "length":  2728
+                                                },
+                     "actualizar-cambios.bat":  {
+                                                    "lastWriteUtc":  "2026-08-02T16:21:10.1915399Z",
+                                                    "length":  495
+                                                },
+                     "src/worker/procesar.js":  {
+                                                    "lastWriteUtc":  "2026-09-01T14:05:20.9629522Z",
+                                                    "length":  6365
+                                                },
+                     "src/index.js":  {
+                                          "lastWriteUtc":  "2026-08-02T03:16:15.7981842Z",
+                                          "length":  1471
+                                      },
+                     "iniciar-servicio.bat":  {
+                                                  "lastWriteUtc":  "2026-08-02T15:08:50.9911236Z",
+                                                  "length":  407
+                                              },
+                     "scripts/exportar-actualizacion.ps1":  {
+                                                                "lastWriteUtc":  "2026-08-02T16:21:06.3120158Z",
+                                                                "length":  7570
+                                                            },
+                     "src/mail/nombresDian.js":  {
+                                                     "lastWriteUtc":  "2026-08-02T04:13:09.2758388Z",
+                                                     "length":  1207
+                                                 },
+                     "tools/nssm/LEEME.txt":  {
+                                                  "lastWriteUtc":  "2026-08-02T15:21:03.5164482Z",
+                                                  "length":  387
+                                              },
+                     "src/worker/scheduler.js":  {
+                                                     "lastWriteUtc":  "2026-08-29T00:59:11.1619464Z",
+                                                     "length":  19749
+                                                 },
+                     "src/admin/public/styles.css":  {
+                                                         "lastWriteUtc":  "2026-08-29T00:59:26.9389580Z",
+                                                         "length":  19077
+                                                     },
+                     "src/worker/prepararCorreo.js":  {
+                                                          "lastWriteUtc":  "2026-08-02T04:37:41.6085939Z",
+                                                          "length":  5157
+                                                      },
+                     "src/mail/client.js":  {
+                                                "lastWriteUtc":  "2026-08-29T00:41:17.6337749Z",
+                                                "length":  3841
+                                            },
+                     "scripts/preparar-env.js":  {
+                                                     "lastWriteUtc":  "2026-08-02T15:09:49.3982187Z",
+                                                     "length":  2264
+                                                 },
+                     "src/lib/logo.js":  {
+                                             "lastWriteUtc":  "2026-08-02T04:37:17.2321109Z",
+                                             "length":  3752
+                                         },
+                     "src/admin/public/index.html":  {
+                                                         "lastWriteUtc":  "2026-08-29T00:59:10.3555653Z",
+                                                         "length":  17804
+                                                     },
+                     "SQL/SPQ_FTR_MAIL_COLA.sql":  {
+                                                       "lastWriteUtc":  "2026-09-01T14:05:15.7423404Z",
+                                                       "length":  47955
+                                                   },
+                     "detener-servicio.bat":  {
+                                                  "lastWriteUtc":  "2026-08-02T15:08:51.4743611Z",
+                                                  "length":  368
+                                              },
+                     "instalar.bat":  {
+                                          "lastWriteUtc":  "2026-08-02T15:08:49.4180114Z",
+                                          "length":  3109
+                                      },
+                     "scripts/preview-correo.js":  {
+                                                       "lastWriteUtc":  "2026-08-02T15:02:50.0590281Z",
+                                                       "length":  898
+                                                   },
+                     "scripts/diag-pcem.js":  {
+                                                  "lastWriteUtc":  "2026-08-02T04:42:30.4484436Z",
+                                                  "length":  1696
+                                              },
+                     "package.json":  {
+                                          "lastWriteUtc":  "2026-08-27T15:53:32.1512031Z",
+                                          "length":  1201
+                                      },
+                     "package-lock.json":  {
+                                               "lastWriteUtc":  "2026-08-02T04:34:59.9114428Z",
+                                               "length":  184092
+                                           },
+                     "src/config/crypto.js":  {
+                                                  "lastWriteUtc":  "2026-08-02T03:15:47.7021045Z",
+                                                  "length":  2233
+                                              },
+                     "scripts/exportar-cliente-nuevo.ps1":  {
+                                                                "lastWriteUtc":  "2026-08-02T15:20:35.4785430Z",
+                                                                "length":  10452
+                                                            },
+                     "tools/nssm/nssm.exe":  {
+                                                 "lastWriteUtc":  "2014-08-31T21:34:30.0000000Z",
+                                                 "length":  331264
+                                             },
+                     "src/lib/validarDestino.js":  {
+                                                       "lastWriteUtc":  "2026-08-29T00:19:38.4129652Z",
+                                                       "length":  3152
+                                                   },
+                     "src/worker/alertaResponsable.js":  {
+                                                             "lastWriteUtc":  "2026-08-27T14:16:06.4705646Z",
+                                                             "length":  1423
+                                                         },
+                     "README.md":  {
+                                       "lastWriteUtc":  "2026-08-26T22:16:46.2066566Z",
+                                       "length":  7440
+                                   },
+                     "src/pdf/obtenerDpr.js":  {
+                                                   "lastWriteUtc":  "2026-08-02T04:50:08.1408891Z",
+                                                   "length":  1583
+                                               },
+                     "src/lib/logger.js":  {
+                                               "lastWriteUtc":  "2026-08-02T03:15:48.8674653Z",
+                                               "length":  1353
+                                           },
+                     "scripts/ciclo-forzado.js":  {
+                                                      "lastWriteUtc":  "2026-08-02T16:11:12.6405333Z",
+                                                      "length":  4627
+                                                  },
+                     "SQL/FTR_MAIL_COLA.sql":  {
+                                                   "lastWriteUtc":  "2026-08-02T04:57:25.5603523Z",
+                                                   "length":  2142
+                                               },
+                     "src/mail/asuntoDian.js":  {
+                                                    "lastWriteUtc":  "2026-08-02T03:15:58.2276595Z",
+                                                    "length":  2438
+                                                },
+                     "SQL/FNK_FTR_MAIL_EMAIL.sql":  {
+                                                        "lastWriteUtc":  "2026-09-01T14:04:13.3989034Z",
+                                                        "length":  886
+                                                    },
+                     "src/worker/reintentos.js":  {
+                                                      "lastWriteUtc":  "2026-08-29T00:19:41.1209930Z",
+                                                      "length":  3090
+                                                  },
+                     "src/admin/public/app.js":  {
+                                                     "lastWriteUtc":  "2026-08-29T00:59:21.7842771Z",
+                                                     "length":  50739
+                                                 },
+                     "src/admin/server.js":  {
+                                                 "lastWriteUtc":  "2026-08-28T18:32:53.6183069Z",
+                                                 "length":  15663
+                                             },
+                     "cliente-nuevo.bat":  {
+                                               "lastWriteUtc":  "2026-08-02T15:13:08.4757788Z",
+                                               "length":  1259
+                                           },
+                     "src/db/pool.js":  {
+                                            "lastWriteUtc":  "2026-08-02T03:15:52.1366307Z",
+                                            "length":  2886
+                                        },
+                     "scripts/diag-dpr.js":  {
+                                                 "lastWriteUtc":  "2026-08-02T04:49:40.8604407Z",
+                                                 "length":  1258
+                                             },
+                     "src/pdf/generarNota.js":  {
+                                                    "lastWriteUtc":  "2026-08-02T04:50:08.7848001Z",
+                                                    "length":  2273
+                                                }
+                 }
+}

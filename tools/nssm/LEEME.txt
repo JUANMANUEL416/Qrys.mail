@@ -1,0 +1,8 @@
+NSSM (Non-Sucking Service Manager) — gestor del servicio Windows QrysMail.
+
+Este archivo nssm.exe se incluye en el paquete cliente-nuevo para instalacion sin internet.
+Si falta, ejecute desde la carpeta de Qrys.Mail:
+
+  powershell -File scripts\descargar-nssm.ps1 -Destino tools\nssm\nssm.exe
+
+O descargue nssm-2.24.zip de https://nssm.cc/download y copie win64\nssm.exe aqui.

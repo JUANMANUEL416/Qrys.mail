@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Qrys.Mail · Notificación facturas DIAN</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="cargando" class="pantalla-centro"><div class="spinner"></div></div>
+
+    <div id="acceso" class="pantalla-centro oculto">
+      <form id="form-acceso" class="tarjeta tarjeta--acceso">
+        <div class="marca">
+          <span class="marca__punto"></span>
+          <div><h1>Qrys.Mail</h1><p>Notificación de facturas electrónicas</p></div>
+        </div>
+        <p id="acceso-intro" class="ayuda"></p>
+        <label>Usuario <input name="usuario" autocomplete="username" required /></label>
+        <label>Clave <input name="clave" type="password" autocomplete="current-password" required /></label>
+        <label id="acceso-confirmar" class="oculto">Confirmar clave <input name="confirmar" type="password" /></label>
+        <div id="acceso-error" class="alerta alerta--error oculto"></div>
+        <button class="btn btn--primario" type="submit" id="acceso-boton">Entrar</button>
+      </form>
+    </div>
+
+    <div id="panel" class="disposicion oculto">
+      <aside class="barra">
+        <div class="marca marca--barra">
+          <span class="marca__punto"></span>
+          <div><h1>Qrys.Mail</h1><p>Facturas DIAN</p></div>
+        </div>
+        <nav>
+          <button class="nav__item activo" data-vista="estado">Estado</button>
+          <button class="nav__item" data-vista="actividad">Actividad</button>
+          <button class="nav__item" data-vista="conexion">Servidores</button>
+          <button class="nav__item" data-vista="tenants">Bases y correo</button>
+        </nav>
+        <div class="barra__pie">
+          <span id="pie-usuario"></span>
+          <button class="btn btn--texto" id="btn-salir">Salir</button>
+        </div>
+      </aside>
+
+      <main>
+        <div id="aviso" class="alerta oculto"></div>
+
+        <section class="vista" data-vista="estado">
+          <header class="vista__cabecera">
+            <div><h2>Estado del servicio</h2><p class="ayuda" id="estado-arranque"></p></div>
+            <div class="vista__acciones">
+              <button class="btn btn--peligro oculto" id="btn-pausar-envio" type="button">Detener envíos</button>
+              <button class="btn btn--primario oculto" id="btn-reanudar-envio" type="button">Reanudar envíos</button>
+              <button class="btn" id="btn-refrescar" type="button">Refrescar</button>
+            </div>
+          </header>
+          <div id="estado-pausa-global" class="alerta alerta--aviso oculto"></div>
+          <div id="estado-espera" class="alerta alerta--error oculto"></div>
+          <div id="estado-tenants" class="rejilla"></div>
+        </section>
+
+        <section class="vista oculto" data-vista="actividad">
+          <header class="vista__cabecera">
+            <div>
+              <h2>Actividad del worker</h2>
+              <p class="ayuda" id="actividad-resumen">Qué está procesando ahora, cuánto lleva y qué respondió el envío SMTP.</p>
+            </div>
+            <div class="vista__acciones">
+              <button class="btn btn--peligro oculto" id="btn-pausar-envio-act" type="button">Detener envíos</button>
+              <button class="btn btn--primario oculto" id="btn-reanudar-envio-act" type="button">Reanudar envíos</button>
+              <button class="btn" id="btn-refrescar-actividad" type="button">Refrescar</button>
+            </div>
+          </header>
+
+          <div id="actividad-espera" class="alerta alerta--aviso oculto"></div>
+
+          <section class="tarjeta tarjeta--ciclos">
+            <h3>Próximos ciclos</h3>
+            <p class="ayuda">Cuenta regresiva hasta el siguiente lote de envío por base. Si el ciclo anterior fue exitoso, el intervalo puede ser de pocos segundos.</p>
+            <div id="actividad-ciclos" class="tabla-actividad"></div>
+          </section>
+
+          <section class="tarjeta">
+            <h3>Resumen de cola</h3>
+            <p class="ayuda">Listos para enviar (tomables), rechazados totales y pendientes por reencolar. Explica por qué el worker puede no tomar documentos.</p>
+            <div id="actividad-cola-resumen" class="tabla-actividad"></div>
+          </section>
+
+          <section class="tarjeta">
+            <h3>En este momento</h3>
+            <p class="ayuda">Facturas que el worker tiene en memoria con fase y tiempo transcurrido.</p>
+            <div id="actividad-en-curso" class="tabla-actividad"></div>
+          </section>
+
+          <section class="tarjeta">
+            <h3>Cola SQL (activos)</h3>
+            <p class="ayuda">Filas en estados En cola, Preparando, Enviando o Manual.</p>
+            <div id="actividad-cola-activos" class="tabla-actividad"></div>
+          </section>
+
+          <section class="tarjeta">
+            <h3>Últimos eventos</h3>
+            <p class="ayuda">Resultados recientes con duración total y mensaje del proceso.</p>
+            <div id="actividad-eventos" class="tabla-actividad"></div>
+          </section>
+
+          <section class="tarjeta">
+            <h3>Historial reciente en cola</h3>
+            <p class="ayuda">Rechazos, reintentos y pendientes de las últimas horas.</p>
+            <div id="actividad-cola-recientes" class="tabla-actividad"></div>
+          </section>
+        </section>
+
+        <section class="vista oculto" data-vista="conexion">
+          <header class="vista__cabecera">
+            <div>
+              <h2>Servidores SQL</h2>
+              <p class="ayuda">Cada servidor tiene sus propias credenciales. Las bases de un servidor no comparten conexión ni logo con las de otro.</p>
+            </div>
+            <button class="btn btn--primario" id="btn-nuevo-servidor" type="button">Agregar servidor</button>
+          </header>
+          <div id="lista-servidores"></div>
+        </section>
+
+        <section class="vista oculto" data-vista="tenants">
+          <header class="vista__cabecera">
+            <div>
+              <h2>Bases atendidas</h2>
+              <p class="ayuda">Cada base pertenece a un solo servidor. El mismo nombre de base puede existir en servidores distintos sin mezclar cola, correo ni logo.</p>
+            </div>
+            <button class="btn btn--primario" id="btn-nuevo-tenant" type="button">Agregar base</button>
+          </header>
+          <div id="lista-tenants"></div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="dialog-servidor">
+      <form id="form-servidor" method="dialog">
+        <header>
+          <h3 id="servidor-titulo">Nuevo servidor</h3>
+          <button type="button" class="btn btn--texto" id="servidor-cancelar-header">Cerrar</button>
+        </header>
+        <input type="hidden" name="id" />
+        <div class="dialogo__cuerpo">
+          <div id="servidor-error" class="alerta oculto"></div>
+          <div class="campos">
+            <label class="campo-ancho">Nombre <input name="nombre" required placeholder="Clínica Norte" /></label>
+            <label>Servidor <input name="server" required /></label>
+            <label>Puerto <input name="port" type="number" value="1433" /></label>
+            <label>Usuario <input name="user" required autocomplete="off" /></label>
+            <label>Clave <input name="password" type="password" autocomplete="new-password" /></label>
+            <label class="check check--bloque"><input type="checkbox" name="trustServerCertificate" checked /> Confiar en certificado</label>
+            <label class="check check--bloque"><input type="checkbox" name="encrypt" /> Cifrar conexión</label>
+          </div>
+        </div>
+        <footer>
+          <button class="btn" type="button" id="btn-probar-sql">Probar</button>
+          <button class="btn btn--primario" type="submit">Guardar</button>
+          <button class="btn" type="button" id="servidor-cancelar">Cancelar</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog id="dialog-tenant" class="dialog--ancho">
+      <form id="form-tenant" method="dialog">
+        <header>
+          <h3 id="tenant-titulo">Nueva base</h3>
+          <button type="button" class="btn btn--texto" id="tenant-cancelar-header">Cerrar</button>
+        </header>
+
+        <input type="hidden" name="id" />
+
+        <div class="dialogo__cuerpo">
+          <div id="tenant-error" class="alerta oculto"></div>
+
+          <section class="form-seccion">
+            <h4>Base de datos</h4>
+            <div class="campos campos--3">
+              <label>Nombre <input name="nombre" required /></label>
+              <label>NIT emisor (validación) <input name="nit" required /></label>
+              <label class="check check--bloque"><input type="checkbox" name="activo" checked /> Activo</label>
+            </div>
+            <label class="campo-ancho">
+              Servidor SQL
+              <select name="servidorId" id="tenant-servidor" required>
+                <option value="">— Seleccione un servidor —</option>
+              </select>
+            </label>
+            <label class="campo-ancho">
+              Base de datos
+              <span class="fila">
+                <select name="database" id="tenant-database" required>
+                  <option value="">— Seleccione una base —</option>
+                </select>
+                <button class="btn" type="button" id="btn-listar-bases">Actualizar</button>
+              </span>
+            </label>
+            <div id="tenant-entorno" class="alerta alerta--aviso oculto"></div>
+          </section>
+
+          <section class="form-seccion">
+            <h4>Programación</h4>
+            <div class="campos campos--3">
+              <label>Cada (min) <input name="programacion.intervaloMin" type="number" min="1" value="5" /></label>
+              <label>Prioritarias cada (seg) <input name="programacion.intervaloPrioridadSeg" type="number" min="15" value="60" /></label>
+              <label>Lote <input name="programacion.lote" type="number" min="1" value="20" /></label>
+              <label>Desde <input name="programacion.horaInicio" type="time" value="00:00" /></label>
+              <label>Hasta <input name="programacion.horaFin" type="time" value="23:59" /></label>
+              <label>Intentos máximos <input name="programacion.maxIntentos" type="number" min="1" value="5" /></label>
+              <label>
+                Watchdog (min)
+                <input name="programacion.watchdogMin" type="number" min="5" value="90" />
+                <small>Recupera facturas colgadas en cola.</small>
+              </label>
+            </div>
+            <h5 style="margin:12px 0 8px;font-size:13px;color:#555">Reintentos automáticos (rechazados por tercero)</h5>
+            <div class="campos campos--3">
+              <label class="check" style="grid-column:1/-1">
+                <input type="checkbox" name="programacion.reintentosActivos" checked />
+                Activar reintentos automáticos cuando no hay pendientes frescos
+              </label>
+              <label>Lote reintento <input name="programacion.loteReintento" type="number" min="1" value="5" /></label>
+              <label>Pausa entre envíos (ms) <input name="programacion.pausaEntreEnviosReintentoMs" type="number" min="0" value="4000" /></label>
+              <label>Pausa entre lotes (seg) <input name="programacion.pausaReintentoSeg" type="number" min="0" value="60" /></label>
+              <label>Verificar frescos cada N <input name="programacion.cadaVerificarNuevos" type="number" min="1" value="10" /></label>
+            </div>
+            <div class="dias">
+              <span>Días:</span>
+              <label class="check"><input type="checkbox" data-dia="1" checked /> Lun</label>
+              <label class="check"><input type="checkbox" data-dia="2" checked /> Mar</label>
+              <label class="check"><input type="checkbox" data-dia="3" checked /> Mié</label>
+              <label class="check"><input type="checkbox" data-dia="4" checked /> Jue</label>
+              <label class="check"><input type="checkbox" data-dia="5" checked /> Vie</label>
+              <label class="check"><input type="checkbox" data-dia="6" checked /> Sáb</label>
+              <label class="check"><input type="checkbox" data-dia="0" checked /> Dom</label>
+            </div>
+          </section>
+
+          <section class="form-seccion">
+            <h4>Documentos a enviar</h4>
+            <p class="ayuda">Tipos activos y orden (menor número = primero). Prioridades distintas.</p>
+            <div class="doc-prioridad doc-prioridad--fila">
+              <label class="doc-prioridad__item check">
+                <input type="checkbox" name="doc_enviarFV" checked />
+                <span>Facturas (FV)</span>
+                <input name="doc_prioridadFV" type="number" min="1" max="99" value="1" class="input-prioridad" title="Prioridad FV" />
+              </label>
+              <label class="doc-prioridad__item check">
+                <input type="checkbox" name="doc_enviarNC" checked />
+                <span>Notas crédito (NC)</span>
+                <input name="doc_prioridadNC" type="number" min="1" max="99" value="2" class="input-prioridad" title="Prioridad NC" />
+              </label>
+              <label class="doc-prioridad__item check">
+                <input type="checkbox" name="doc_enviarND" checked />
+                <span>Notas débito (ND)</span>
+                <input name="doc_prioridadND" type="number" min="1" max="99" value="3" class="input-prioridad" title="Prioridad ND" />
+              </label>
+            </div>
+            <div id="tenant-nc-fecha" class="doc-prioridad__nc-fecha">
+              <label>
+                NC: factura referenciada desde
+                <input name="doc_ncFacturaDesde" type="date" />
+              </label>
+              <small>Vacío = sin límite · usa <code>FTR.F_FACTURA</code></small>
+            </div>
+          </section>
+
+          <section class="form-seccion">
+            <h4>Logo institucional</h4>
+            <p class="ayuda">Se muestra en la plantilla del correo y en los PDF de notas crédito/débito. PNG, JPG, GIF o WEBP (máx. 2 MB).</p>
+            <div class="logo-tenant">
+              <div class="logo-tenant__preview" id="tenant-logo-preview">
+                <span class="logo-tenant__vacio">Sin logo</span>
+              </div>
+              <div class="logo-tenant__acciones">
+                <label class="btn btn--archivo">
+                  Subir logo
+                  <input type="file" id="tenant-logo-file" accept="image/png,image/jpeg,image/gif,image/webp" hidden />
+                </label>
+                <button class="btn" type="button" id="tenant-logo-quitar">Quitar</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="form-seccion">
+            <h4>Correo</h4>
+            <label class="campo-ancho">
+              Modo de envío
+              <select name="smtp_modoEnvio" id="smtp-modo-envio">
+                <option value="smtp">SMTP (Office 365, Gmail, etc.)</option>
+                <option value="mailtrap">Mailtrap API (token + sandbox)</option>
+              </select>
+            </label>
+
+            <div id="tenant-correo-smtp">
+            <h4 class="form-subtitulo">SMTP</h4>
+            <div class="campos campos--3">
+              <label>Host SMTP <input name="smtp_host" placeholder="smtp.office365.com" /></label>
+              <label>Puerto <input name="smtp_port" type="number" value="587" /></label>
+              <label>Usuario <input name="smtp_user" placeholder="api (Mailtrap producción)" /></label>
+              <label>Clave <input name="smtp_password" type="password" placeholder="Obligatoria al probar o guardar" /></label>
+            </div>
+            <div class="campos campos--3">
+              <label class="col-span-2">
+                Plantilla HTML
+                <input name="smtp_plantillaHtml" value="templates/correo.html" />
+              </label>
+              <label class="check check--bloque"><input type="checkbox" name="smtp_secure" /> SSL (465)</label>
+            </div>
+            </div>
+
+            <div id="tenant-correo-mailtrap" class="oculto">
+            <h4 class="form-subtitulo">Mailtrap Sandbox API</h4>
+            <p class="ayuda">Token y Sandbox ID en Mailtrap → Sandboxes → su inbox → Integration → API.</p>
+            <div class="campos campos--3">
+              <label class="col-span-2">
+                API Token
+                <input name="smtp_mailtrapToken" type="password" placeholder="Token de Mailtrap" autocomplete="off" />
+              </label>
+              <label>
+                Sandbox ID
+                <input name="smtp_mailtrapSandboxId" type="number" min="1" placeholder="Ej. 4015" />
+              </label>
+            </div>
+            </div>
+
+            <div class="campos campos--3">
+              <label>Remitente (from) <input name="smtp_from" placeholder="facturacion@empresa.com" /></label>
+              <label>Nombre remitente <input name="smtp_fromName" placeholder="Facturación electrónica" /></label>
+            </div>
+            <label class="campo-ancho">
+              Correo de pruebas (obligatorio)
+              <input name="smtp_destinoPruebas" type="email" required placeholder="pruebas@empresa.com" />
+              <small>Si la base no es producción (BDATA_PRODUCCION), todos los envíos van aquí.</small>
+            </label>
+            <label class="campo-ancho">
+              Correo del responsable del proceso
+              <input name="smtp_correoResponsable" type="email" placeholder="responsable@empresa.com" />
+              <small>Alertas urgentes y <strong>informe horario</strong> (enviados, rechazados, detalle de actividad).</small>
+            </label>
+            <div class="interruptores">
+              <label class="check"><input type="checkbox" name="smtp_adjuntarXml" checked /> Adjuntar XML</label>
+            </div>
+            <p class="ayuda">
+              Destinatario real: <code>TER.EMAILRECIBOFE</code> o <code>TER.EMAIL</code> del tercero en <code>FTR.IDTERCERO</code>.
+              Asunto DIAN: <code>NIT;RazónSocial;NúmeroFactura;01;NombreComercial</code>.
+            </p>
+          </section>
+        </div>
+
+        <footer>
+          <button class="btn" type="button" id="tenant-probar-correo">Enviar prueba</button>
+          <span class="espaciador"></span>
+          <button class="btn" type="button" id="tenant-cancelar">Cancelar</button>
+          <button class="btn btn--primario" type="submit">Guardar</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
